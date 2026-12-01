@@ -1,0 +1,511 @@
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at top, #176b46, transparent 55%),
+        linear-gradient(135deg, #052e20, #065f46, #022c22);
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 18px 22px;
+
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 21px;
+    color: #facc15;
+}
+
+/* HAMBURGER MENU */
+
+.menu-btn {
+    width: 35px;
+    height: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    width: 28px;
+    height: 3px;
+
+    background: white;
+    border-radius: 5px;
+}
+
+/* =========================
+   SIDE MENU
+========================= */
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+
+    width: 280px;
+    height: 100vh;
+
+    padding: 30px 22px;
+
+    background: #063b2b;
+
+    z-index: 30;
+    transition: left 0.3s ease;
+}
+
+.side-menu.active {
+    left: 0;
+}
+
+.side-menu h2 {
+    color: #facc15;
+    margin: 55px 0 25px;
+}
+
+.side-menu a {
+    display: block;
+
+    padding: 17px 10px;
+
+    color: white;
+    text-decoration: none;
+
+    border-bottom: 1px solid #ffffff25;
+
+    transition: 0.2s;
+}
+
+.side-menu a:hover {
+    color: #facc15;
+    padding-left: 18px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+/* OVERLAY */
+
+.overlay {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    z-index: 25;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* =========================
+   HOME / HERO
+========================= */
+
+.hero {
+    max-width: 850px;
+    margin: auto;
+
+    padding: 85px 20px;
+
+    text-align: center;
+}
+
+.christmas-lights {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.welcome {
+    color: #facc15;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: #facc15;
+    font-size: clamp(40px, 8vw, 75px);
+
+    text-shadow: 0 0 25px #f59e0b80;
+}
+
+.hero h2 {
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+.hero-description {
+    max-width: 550px;
+
+    margin: 22px auto 30px;
+
+    line-height: 1.9;
+    color: #e2e8f0;
+}
+
+.main-btn {
+    display: inline-block;
+
+    padding: 15px 25px;
+
+    border-radius: 30px;
+
+    color: white;
+    background: linear-gradient(45deg, #dc2626, #991b1b);
+
+    font-weight: bold;
+    text-decoration: none;
+
+    box-shadow: 0 5px 20px #0004;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   CONTENT CARDS
+========================= */
+
+.content-card {
+    width: 90%;
+    max-width: 620px;
+
+    margin: 35px auto;
+    padding: 38px 25px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+}
+
+.content-card h2 {
+    color: #facc15;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.content-card > p {
+    line-height: 1.8;
+}
+
+/* =========================
+   MUSIC PLAYER
+========================= */
+
+.music-box {
+    margin-top: 30px;
+
+    padding: 35px 15px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 25px;
+}
+
+.music-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.music-box h3 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.music-btn {
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #16a34a;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    background: #15803d;
+    transform: scale(1.04);
+}
+
+#musicStatus {
+    font-size: 14px;
+    margin-top: 20px;
+    color: #d1fae5;
+}
+
+/* =========================
+   GCASH DONATION
+========================= */
+
+.donation {
+    background: #ffffff;
+    color: #333;
+}
+
+.donation h2 {
+    color: #0874df;
+}
+
+.donation-description {
+    max-width: 500px;
+    margin: auto;
+    font-size: 17px;
+}
+
+.qr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 350px;
+    min-height: 180px;
+
+    padding: 15px;
+    margin: 30px auto;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+.qr-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-width: 320px;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.qr-error {
+    color: red;
+    font-size: 14px;
+}
+
+.scan-text {
+    color: #0874df;
+    font-weight: bold;
+}
+
+.thank-you {
+    color: #15803d;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* =========================
+   FACEBOOK
+========================= */
+
+.facebook-btn {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 14px 22px;
+
+    background: #1877f2;
+    color: white;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.facebook-btn:hover {
+    background: #0d5ec7;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    width: 100%;
+
+    margin-top: 65px;
+    padding: 35px 15px;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border-top: 1px solid #ffffff25;
+
+    line-height: 2;
+}
+
+footer h3 {
+    color: #facc15;
+    font-size: 17px;
+}
+
+.developer {
+    color: #facc15;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.copyright {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+/* =========================
+   FALLING SNOW
+========================= */
+
+#snow {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+
+    color: white;
+    opacity: 0.7;
+
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .content-card {
+        width: 90%;
+        padding: 30px 18px;
+        margin: 30px auto;
+    }
+
+    .content-card h2 {
+        font-size: 23px;
+    }
+
+    .donation-description {
+        font-size: 15px;
+    }
+
+    .qr-container {
+        max-width: 100%;
+    }
+
+    .qr-image {
+        max-width: 280px;
+    }
+
+    footer {
+        padding: 30px 12px;
+    }
+}
